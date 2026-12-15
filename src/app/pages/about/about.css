@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap');
+
+:host {
+  --red: #e50914;
+  --ink: #0f1020;
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.btn {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-red {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #c40812;
+  --bs-btn-hover-border-color: #c40812;
+  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.28);
+}
+
+.btn-light {
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #e3e3e8;
+}
+
+/* ---------- Hero ---------- */
+.about-hero {
+  padding: 56px 0 64px;
+  background:
+    radial-gradient(circle at 85% 20%, #ffffff 0%, transparent 45%),
+    #f4f4f6;
+}
+
+.about-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.about-role {
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+}
+
+.about-summary {
+  max-width: 480px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.about-stats {
+  max-width: 440px;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+/* Profile Card */
+.profile-wrap {
+  max-width: 460px;
+  padding: 16px 0 0 12px;
+}
+
+.red-backdrop {
+  position: absolute;
+  top: 6px;
+  right: -10px;
+  width: 65%;
+  height: 86%;
+  background: var(--red);
+  border-radius: 36px;
+  transform: rotate(6deg);
+  opacity: 0.92;
+}
+
+.about-note {
+  z-index: 3;
+  top: -18px;
+  left: -12px;
+  gap: 4px;
+  transform: rotate(-14deg);
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  line-height: 1.05;
+}
+
+.profile-card {
+  z-index: 2;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #f0f0f3;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(15, 16, 32, 0.1);
+}
+
+.avatar-badge {
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.stack-pill {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #f4f4f6;
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+}
+
+/* ---------- Pillars ---------- */
+.pillars-section {
+  padding: 64px 0;
+  background: #fff;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  max-width: 520px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.pillar-card {
+  padding: 26px 24px;
+  background: #fff;
+  border: 1px solid #f0f0f3;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(15, 16, 32, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(15, 16, 32, 0.09);
+}
+
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: #fdecee;
+  color: var(--red);
+  font-size: 1.35rem;
+}
+
+/* ---------- Journey ---------- */
+.journey-section {
+  padding: 64px 0;
+  background: #f8f8fa;
+}
+
+.journey-card {
+  padding: 22px 24px;
+  background: #fff;
+  border: 1px solid #f0f0f3;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(15, 16, 32, 0.04);
+}
+
+.period-badge {
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--red);
+  background: #fdecee;
+  border-radius: 999px;
+}
+
+/* ---------- CTA + Footer ---------- */
+.cta-wrap {
+  padding: 24px 0 0;
+  background: #f8f8fa;
+}
+
+.cta {
+  padding: 44px 28px;
+  color: #fff;
+  background: #0a0f1e;
+  border-radius: 22px;
+}
+
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, #ff1f2d, #c40812);
+  border-radius: 45% 55% 50% 50% / 50% 45% 55% 50%;
+}
+
+.cta::before {
+  left: -70px;
+  top: -30px;
+  width: 190px;
+  height: 130%;
+  transform: rotate(18deg);
+  opacity: 0.9;
+}
+
+.cta::after {
+  right: -50px;
+  bottom: -60px;
+  width: 190px;
+  height: 150px;
+  transform: rotate(-20deg);
+  opacity: 0.85;
+}
+
+.cta-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #d5d8e2;
+}
+
+.cta-title {
+  font-size: clamp(1.5rem, 4.5vw, 1.9rem);
+}
+
+.cta-text {
+  max-width: 440px;
+  margin-inline: auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #c3c7d4;
+}
+
+.site-footer {
+  padding: 36px 0 22px;
+  background: #f8f8fa;
+}
+
+.brand-mark {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--ink);
+}
+
+.brand-mark-red {
+  color: var(--red);
+}
+
+.brand {
+  color: var(--ink);
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.brand-role {
+  font-size: 0.72rem;
+  color: #8b8d98;
+}
+
+.footer-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.footer-link:hover {
+  color: var(--red);
+}
+
+.social {
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.social:hover {
+  color: var(--red);
+  background: #fff;
+}
+
+.footer-divider {
+  margin: 28px 0 18px;
+  border-color: #e6e6eb;
+  opacity: 1;
+}
+
+.footer-bottom {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .about-hero {
+    padding: 72px 0 80px;
+  }
+  .cta {
+    padding: 48px 56px;
+  }
+  .cta-text {
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .pillar-card {
+    transition: none;
+  }
+}

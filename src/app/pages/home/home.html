@@ -1,0 +1,287 @@
+<section class="hero position-relative overflow-hidden">
+
+
+    <div class="container-xl">
+        <div class="row align-items-center hero-row g-0">
+            <!-- Left content -->
+            <div class="col-12 col-lg-6 text-center text-lg-start hero-text">
+                <p class="hello fw-bold mb-2 mb-md-3">HELLO, I'M</p>
+
+                <h1 class="name fw-bolder mb-1">
+                    {{ firstName }} <span class="text-red">{{ lastName }}</span>
+                </h1>
+                <h2 class="role fw-normal mb-3 mb-md-4">{{ role }}</h2>
+
+                <p class="bio text-secondary mx-auto mx-lg-0 mb-4">{{ bio }}</p>
+
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 gap-sm-3 mb-4">
+                    <button type="button" class="btn btn-red rounded-pill px-4 py-2 fw-semibold"
+                        (click)="scrollTo('work')">
+                        View My Work <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                    <button type="button" class="btn btn-light border rounded-pill px-4 py-2 fw-semibold"
+                        (click)="scrollTo('contact')">
+                        Hire Me <i class="bi bi-envelope ms-2"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex justify-content-center justify-content-lg-start gap-2">
+                    @for (s of socials; track s.name) {
+                    <a [href]="s.url" [attr.aria-label]="s.name" class="social d-grid">
+                        <i [class]="s.icon"></i>
+                    </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Right visual -->
+            <div class="col-12 col-lg-6">
+                <div class="hero-visual position-relative d-flex justify-content-center align-items-end">
+                    <div class="red-shape"></div>
+                    <img class="portrait position-relative" src="mohsin.png" alt="Mohsin Zahoor" />
+
+                    <div class="tagline position-absolute">
+                        @for (word of tagline; track word) {
+                        <span>{{ word }}</span>
+                        }
+                        <svg class="swoosh" viewBox="0 0 160 14" preserveAspectRatio="none">
+                            <path d="M2 10 C 40 2, 100 2, 158 6" fill="none" stroke="#e50914" stroke-width="3"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll down (desktop only) -->
+    <a href="#work"
+        class="scroll-down position-absolute d-none d-xl-flex flex-column align-items-center gap-2 text-decoration-none"
+        (click)="scrollTo('work')">
+        <span class="line"></span>
+        <span class="label text-center text-secondary">Scroll<br />Down</span>
+        <i class="bi bi-arrow-down"></i>
+    </a>
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="skills">
+    <div class="container-xl">
+        <div class="row align-items-center gy-5">
+            <!-- Left text -->
+            <div class="col-12 col-lg-4 text-center text-lg-start">
+                <p class="eyebrow fw-bold mb-2">MY SKILLS</p>
+                <h2 class="skills-title fw-bolder mb-3">Design Skills That Bring Ideas to Life</h2>
+                <p class="text-secondary skills-text mx-auto mx-lg-0 mb-4">
+                    I use modern tools and creative thinking to design user-friendly and
+                    visually stunning digital products.
+                </p>
+                <button type="button" class="btn btn-outline-red rounded-pill px-4 py-2 fw-semibold">
+                    Explore Services <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </div>
+
+            <!-- Skill cards -->
+            <div class="col-12 col-lg-8">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+
+                    @for (s of skills; track s.name) {
+                    <div class="col">
+                        <article class="skill-card h-100">
+
+                            <div class="skill-icon">
+                                <i [class]="s.icon"></i>
+                            </div>
+
+                            <h3 class="skill-name">{{ s.name }}</h3>
+                            <p class="skill-cat">{{ s.category }}</p>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="progress flex-grow-1" role="progressbar" [attr.aria-valuenow]="s.level"
+                                    aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="s.name + ' proficiency'">
+
+                                    <div class="progress-bar" [style.width.%]="s.level">
+                                    </div>
+
+                                </div>
+
+                                <span class="skill-pct">{{ s.level }}%</span>
+                            </div>
+
+                        </article>
+                    </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about position-relative overflow-hidden">
+  <div class="container-xl">
+    <div class="row align-items-center gy-5">
+      <!-- Image side -->
+      <div class="col-12 col-lg-6">
+        <div class="about-visual position-relative mx-auto">
+          <div class="about-red"></div>
+          <img class="about-img" src="about.jpg" alt="Mohsin Zahoor working on a laptop" />
+
+          <!-- Handwritten note -->
+          <div class="about-note position-absolute d-flex align-items-start">
+            <span>Creative<br />Thinker</span>
+            <svg viewBox="0 0 50 36" width="42" height="30" aria-hidden="true">
+              <path d="M4 4 C 6 24, 26 32, 44 24" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round" />
+              <path d="M36 20 L45 24 L38 31" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- Floating experience card -->
+          <div class="about-card position-absolute d-flex align-items-center gap-3">
+            <span class="about-card-icon d-grid"><i class="bi bi-briefcase"></i></span>
+            <div>
+              <strong class="d-block">3+</strong>
+              <small class="text-secondary">Years of Experience</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="col-12 col-lg-6 text-center text-lg-start position-relative">
+        <div class="about-dots d-none d-lg-block"></div>
+
+        <p class="eyebrow eyebrow-dark fw-bold mb-2">ABOUT ME</p>
+        <h2 class="about-name fw-bolder mb-1">I’m {{ firstName }} {{ lastName }}</h2>
+        <h3 class="about-role fw-normal mb-3">{{ role }}</h3>
+        <p class="about-bio text-secondary mx-auto mx-lg-0 mb-4">{{ aboutBio }}</p>
+
+        <div class="row g-3 about-stats mx-auto mx-lg-0 mb-4">
+          @for (st of aboutStats; track st.label) {
+            <div class="col-4">
+              <strong class="d-block stat-value">{{ st.value }}</strong>
+              <small class="stat-label text-secondary">{{ st.label }}</small>
+            </div>
+          }
+        </div>
+
+        <button type="button" class="btn btn-red rounded-pill px-4 py-2 fw-semibold" (click)="scrollTo('contact')">
+          Let’s Work Together <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FEATURED PROJECTS ================= -->
+<section id="work" class="projects">
+  <div class="container-xl">
+    <!-- Heading row -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center align-items-md-start gap-3 mb-4 mb-lg-5 text-center text-md-start">
+      <div>
+        <p class="eyebrow fw-bold mb-2">MY PORTFOLIO</p>
+        <h2 class="projects-title fw-bolder mb-2">Featured Projects</h2>
+        <p class="projects-text text-secondary mb-0">
+          A collection of my recent work, showcasing my skills in UI/UX design,
+          visual design and creative problem solving.
+        </p>
+      </div>
+      <a href="#" class="view-all text-decoration-none fw-semibold align-self-md-center">
+        View All Projects <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <!-- Cards -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4">
+      @for (p of projects; track p.title) {
+        <div class="col">
+          <a [href]="p.link" class="project-card d-block text-decoration-none h-100">
+            <div class="project-thumb" [style.background-color]="p.bg">
+              <img [src]="p.image" [alt]="p.title" loading="lazy" />
+            </div>
+            <div class="project-body d-flex align-items-center justify-content-between gap-2">
+              <div>
+                <h3 class="project-name">{{ p.title }}</h3>
+                <p class="project-sub mb-0">{{ p.subtitle }}</p>
+              </div>
+              <span class="project-arrow d-grid" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CTA + FOOTER ================= -->
+<section id="contact" class="cta-wrap">
+  <div class="container-xl">
+    <div class="cta position-relative overflow-hidden">
+      <div class="row align-items-center g-4 position-relative cta-inner">
+        <div class="col-12 col-md-8 text-center text-md-start">
+          <p class="cta-eyebrow fw-semibold mb-2">LET'S TALK</p>
+          <h2 class="cta-title fw-bold mb-2">Got a Project in Mind?</h2>
+          <p class="cta-text mb-0">
+            I'm always open to new opportunities, collaborations and exciting
+            projects. Let's create something amazing together!
+          </p>
+        </div>
+        <div class="col-12 col-md-4 text-center text-md-end">
+          <a href="mailto:hello@example.com" class="btn btn-red rounded-pill px-4 py-3 fw-semibold">
+            Contact Me <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container-xl">
+    <div class="row align-items-center gy-4 footer-top">
+      <!-- Brand -->
+      <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start">
+        <a href="#" class="d-flex align-items-center gap-2 text-decoration-none brand" (click)="$event.preventDefault(); scrollTo('home')">
+          <span class="mz"><span class="mz-m">M</span>Z</span>
+          <span>
+            <strong class="d-block brand-name">{{ firstName }} {{ lastName }}</strong>
+            <small class="brand-role">{{ role }}</small>
+          </span>
+        </a>
+      </div>
+
+      <!-- Nav -->
+      <nav class="col-12 col-lg-6" aria-label="Footer">
+        <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 gap-md-4 mb-0">
+          @for (l of navLinks; track l.label) {
+            <li>
+              <a href="#" class="footer-link text-decoration-none" (click)="$event.preventDefault(); scrollTo(l.id)">{{ l.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <!-- Socials -->
+      <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end gap-2">
+        @for (s of socials; track s.name) {
+          <a [href]="s.url" [attr.aria-label]="s.name" class="social d-grid">
+            <i class="bi" [class]="s.icon"></i>
+          </a>
+        }
+      </div>
+    </div>
+
+    <hr class="footer-divider" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 footer-bottom">
+      <small>© {{ year }} {{ firstName }} {{ lastName }}. All rights reserved.</small>
+      <small>Designed with <i class="bi bi-heart-fill text-red"></i> for a better web.</small>
+    </div>
+  </div>
+</footer>

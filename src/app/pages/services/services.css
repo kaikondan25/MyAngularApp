@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap');
+
+:host {
+  --red: #e50914;
+  --ink: #0f1020;
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.btn {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-red {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #c40812;
+  --bs-btn-hover-border-color: #c40812;
+  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.28);
+}
+
+.btn-light {
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #e3e3e8;
+}
+
+.btn-outline-red {
+  --bs-btn-color: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--red);
+  --bs-btn-hover-border-color: var(--red);
+  background: #fff;
+}
+
+/* ---------- Hero ---------- */
+.services-hero {
+  padding: 56px 0 52px;
+  background:
+    radial-gradient(circle at 85% 20%, #ffffff 0%, transparent 45%),
+    #f4f4f6;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  max-width: 560px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.hero-note {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  gap: 4px;
+  transform: rotate(-12deg);
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+}
+
+/* ---------- Offerings ---------- */
+.offerings-section {
+  padding: 64px 0 40px;
+  background: #fff;
+}
+
+.service-card,
+.skill-card,
+.process-card {
+  background: #fff;
+  border: 1px solid #f0f0f3;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(15, 16, 32, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card {
+  padding: 28px;
+}
+
+.service-card:hover,
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(15, 16, 32, 0.09);
+}
+
+.service-icon,
+.skill-icon {
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 14px;
+  background: #fdecee;
+  color: var(--red);
+  font-size: 1.45rem;
+}
+
+.service-tag {
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #55576a;
+  background: #f4f4f6;
+  border-radius: 999px;
+}
+
+.highlight-pill {
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: #f8f8fa;
+  border: 1px solid #ececf0;
+  border-radius: 999px;
+}
+
+.service-link {
+  font-size: 0.84rem;
+  color: var(--red);
+}
+
+.service-link:hover {
+  color: #c40812;
+}
+
+/* ---------- Skills (matching Home) ---------- */
+.skills-section {
+  padding: 56px 0 72px;
+  background: #fff;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.stack-copy {
+  max-width: 380px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.skill-card {
+  padding: 22px 20px;
+}
+
+.skill-icon {
+  margin-bottom: 18px;
+}
+
+.skill-name {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.skill-cat {
+  margin: 0 0 20px;
+  font-size: 0.8rem;
+  color: #8b8d98;
+}
+
+.progress {
+  height: 4px;
+  background: #ececf0;
+  border-radius: 999px;
+}
+
+.progress-bar {
+  background: var(--red);
+  border-radius: 999px;
+  animation: grow 1.1s ease-out both;
+}
+
+.skill-pct {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #55576a;
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+/* ---------- Process ---------- */
+.process-section {
+  padding: 64px 0;
+  background: #f8f8fa;
+}
+
+.process-card {
+  padding: 26px 24px;
+}
+
+.step-num {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+/* ---------- CTA + Footer ---------- */
+.cta-wrap {
+  padding: 24px 0 0;
+  background: #f8f8fa;
+}
+
+.cta {
+  padding: 44px 28px;
+  color: #fff;
+  background: #0a0f1e;
+  border-radius: 22px;
+}
+
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, #ff1f2d, #c40812);
+  border-radius: 45% 55% 50% 50% / 50% 45% 55% 50%;
+}
+
+.cta::before {
+  left: -70px;
+  top: -30px;
+  width: 190px;
+  height: 130%;
+  transform: rotate(18deg);
+  opacity: 0.9;
+}
+
+.cta::after {
+  right: -50px;
+  bottom: -60px;
+  width: 190px;
+  height: 150px;
+  transform: rotate(-20deg);
+  opacity: 0.85;
+}
+
+.cta-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #d5d8e2;
+}
+
+.cta-title {
+  font-size: clamp(1.5rem, 4.5vw, 1.9rem);
+}
+
+.cta-text {
+  max-width: 440px;
+  margin-inline: auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #c3c7d4;
+}
+
+.site-footer {
+  padding: 36px 0 22px;
+  background: #f8f8fa;
+}
+
+.brand-mark {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--ink);
+}
+
+.brand-mark-red {
+  color: var(--red);
+}
+
+.brand {
+  color: var(--ink);
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.brand-role {
+  font-size: 0.72rem;
+  color: #8b8d98;
+}
+
+.footer-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.footer-link:hover {
+  color: var(--red);
+}
+
+.social {
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.social:hover {
+  color: var(--red);
+  background: #fff;
+}
+
+.footer-divider {
+  margin: 28px 0 18px;
+  border-color: #e6e6eb;
+  opacity: 1;
+}
+
+.footer-bottom {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .services-hero {
+    padding: 72px 0 64px;
+  }
+  .cta {
+    padding: 48px 56px;
+  }
+  .cta-text {
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .service-card,
+  .skill-card {
+    transition: none;
+  }
+  .progress-bar {
+    animation: none;
+  }
+}
