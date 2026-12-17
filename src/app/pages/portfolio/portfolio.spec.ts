@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Portfolio } from './portfolio';
 
@@ -8,9 +9,9 @@ describe('Portfolio', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Portfolio]
-    })
-    .compileComponents();
+      imports: [Portfolio],
+      providers: [provideRouter([])],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Portfolio);
     component = fixture.componentInstance;
@@ -19,5 +20,11 @@ describe('Portfolio', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should filter projects by category', () => {
+    component.setCategory('Backend & SQL');
+    expect(component.filteredProjects().length).toBeGreaterThan(0);
+    expect(component.filteredProjects().every((p) => p.category === 'Backend & SQL')).toBeTrue();
   });
 });
